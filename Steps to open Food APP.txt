@@ -1,0 +1,17 @@
+
+
+1.cd C:\Projects\FoodWastageApp
+
+2.venv\Scripts\activate.bat
+
+
+3.python app.py
+
+
+in browser:
+
+http://127.0.0.1:5000
+
+4. to stop the app
+
+CTRL + C

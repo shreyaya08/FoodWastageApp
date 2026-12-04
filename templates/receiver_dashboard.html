@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Receiver Dashboard</h2>
+<form method="GET" action="{{ url_for('receiver_dashboard') }}" class="mb-3">
+  <input type="text"
+         name="q"
+         placeholder="Search food"
+         class="form-control mb-2">
+
+  <button type="submit" class="btn btn-primary">
+    Search
+  </button>
+</form>
+
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Food</th>
+      <th>Quantity</th>
+      <th>Cooking Time</th>
+      <th>Donor</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for food in donations %}
+    <tr>
+      <td>{{ food.food_type }}</td>
+      <td>{{ food.quantity }}</td>
+      <td>{{ food.cooking_time }}</td>
+      <td>{{ food.donor.username }}</td>
+      <td>{{ food.status }}</td>
+      <td>
+        <a href="{{ url_for('accept_food', food_id=food.id) }}"
+           class="btn btn-success btn-sm">
+          Accept
+        </a>
+        <a href="{{ url_for('reject_food', food_id=food.id) }}"
+           class="btn btn-danger btn-sm">
+          Reject
+        </a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6" class="text-center">
+        No food available at the moment
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

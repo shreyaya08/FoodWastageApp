@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h4>Users</h4>
+<table class="table table-bordered">
+  <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th></tr>
+  {% for user in users %}
+  <tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.username }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.role }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h4>All Food Donations</h4>
+<table class="table table-bordered">
+  <tr>
+    <th>ID</th>
+    <th>Food</th>
+    <th>Donor ID</th>
+    <th>Status</th>
+    <th>Expired</th>  
+  </tr>
+
+  {% for food in donations %}
+  <tr>
+    <td>{{ food.id }}</td>
+    <td>{{ food.food_type }}</td>
+    <td>{{ food.donor_id }}</td>
+    <td>{{ food.status }}</td>
+
+    <!-- NEW EXPIRED LOGIC -->
+    <td>
+      {% if food.is_expired() %}
+        <span class="badge bg-danger">YES</span>
+      {% else %}
+        <span class="badge bg-success">NO</span>
+      {% endif %}
+    </td>
+
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Food</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Food Type</label>
+    <input type="text" class="form-control" name="food_type" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Quantity</label>
+    <input type="text" class="form-control" name="quantity">
+  </div>
+
+  <div class="mb-3">
+    <label>Cooking Time</label>
+    <input type="datetime-local" class="form-control" name="cooking_time" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Delivery Option</label>
+    <select class="form-control" name="delivery_option">
+      <option value="self">Self Delivery</option>
+      <option value="partner">Delivery Partner</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Photo</label>
+    <input type="file" class="form-control" name="photo">
+  </div>
+
+ 
+  <button class="btn btn-success">Add Food</button>
+
+
+  <a href="{{ url_for('donor_dashboard') }}" 
+     class="btn btn-secondary ms-2" 
+     style="margin-left:10px;">
+      ⬅ Back
+  </a>
+
+</form>
+
+{% endblock %}
